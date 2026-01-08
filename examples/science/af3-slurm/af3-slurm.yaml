@@ -100,9 +100,9 @@ vars:
 
   # Optional overrides (defaults shown)
   # Machine type for the login node.
-  login_machine_type: e2-small
+  login_machine_type: e2-medium
   # Machine type for the controller node.
-  controller_machine_type: e2-small
+  controller_machine_type: e2-medium
 
 deployment_groups:
 - group: environment
