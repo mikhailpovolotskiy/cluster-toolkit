@@ -131,3 +131,19 @@
       state: present
       update_cache: true
     when: nvidia_driver_check.rc != 0
+
+  - name: Fix Packer HOSTNAME bug by intercepting gcloud calls
+    ansible.builtin.copy:
+      dest: /usr/local/bin/gcloud
+      mode: '0755'
+      content: |
+        #!/bin/bash
+
+        # Intercept the metadata update command sent by Packer
+        if [[ "$1" == "compute" && "$2" == "instances" && "$3" == "add-metadata" ]]; then
+          # Strip everything after the first dot to extract the short instance name
+          SHORT_NAME="${4%%.*}"
+          set -- "$1" "$2" "$3" "$SHORT_NAME" "${@:5}"
+        fi
+
+        exec /usr/bin/gcloud "$@"
